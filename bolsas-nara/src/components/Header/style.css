@@ -1,0 +1,107 @@
+/* Fachada da loja: topo preto grudado no alto da tela */
+.topo-page {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #171310;
+  color: white;
+}
+
+/* Maçaneta: botão só com ícone, sem cara de botão cinza */
+.bntn-menu-lateral {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+/* Nome da marca no centro */
+.marca {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.nome-nara {
+  color: white;
+}
+
+.nome-luz {
+  color: #c9a86a;
+}
+
+/* Atalho da bolsa à direita */
+.atalho-catalogo {
+  color: white;
+  font-size: 22px;
+  text-decoration: none;
+  padding: 6px;
+}
+
+/* Fundo escuro: cobre a tela quando o menu está aberto */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/*
+  Porta lateral.
+  As duas classes compartilham a base.
+  A diferença é só a posição:
+  fechada fora da tela, aberta na posição normal.
+*/
+.barra-lateral-fechada,
+.barra-lateral-aberta {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: min(300px, 85vw);
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 92px 18px 24px;
+  background: #f7f1e6;
+  transition: transform 0.25s ease;
+}
+
+.barra-lateral-fechada {
+  transform: translateX(-100%);
+}
+
+.barra-lateral-aberta {
+  transform: translateX(0);
+}
+
+/* Itens do menu, um embaixo do outro */
+.menu-lateral {
+  display: grid;
+  gap: 10px;
+}
+
+.menu-lateral a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  color: #211a13;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Página atual: o NavLink ganha .active sozinho */
+.menu-lateral a.active {
+  background: #5a6b3f;
+  color: white;
+}
