@@ -1,11 +1,13 @@
 {
     "bolsas" : [
         {
+        "id" : 1,
         "nome" : "Bolsas de couro",
         "preco" : 123,
         "descricao" : "Esta é uma bolsa feita de coro e amor"
         },
     {
+        "id" : 2,
         "nome" : "Bolsa de pano",
         "preco" : 55,
         "descricao" : "Uma simples bolsa feita de pano e com carinho"
