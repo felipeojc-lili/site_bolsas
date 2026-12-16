@@ -1,23 +1,25 @@
-import { useEffect, useState } from "react"
-import api from "../../services/api"
-import fotoBolsaBebe from "../../assets/bolsa-bebe.jpeg"
+import { useState } from "react"
+import banco from "../../../db.json"
 import fotoBolsaCouro from "../../assets/bolsa-couro.jpeg"
-import fotoBolsaGrife from "../../assets/bolsa-grife.jpeg"
 import fotoBolsaPano from "../../assets/bolsa-pano.jpeg"
+import fotoBolsaBebe from "../../assets/bolsa-bebe.jpeg"
+import fotoBolsaGrife from "../../assets/bolsa-grife.jpeg"
 import fotoBolsaViagem from "../../assets/bolsa-viagem.jpeg"
 import "./style.css"
 
+const numeroWhatsApp = "5571999999999"
+
+const categorias = [
+  { valor: "todas", texto: "Todas" },
+  { valor: "transversal", texto: "Alça transversal" },
+  { valor: "mao", texto: "Mão" },
+  { valor: "ombro", texto: "Ombro" },
+]
+
 export default function Catalogo() {
-  const [bolsas, setBolsas] = useState([])
+  const bolsas = banco.bolsas
   const [busca, setBusca] = useState("")
-
-  const numeroWhatsApp = "71988656589"
-
-  useEffect(() => {
-    api.get("/bolsas").then((resposta) => {
-      setBolsas(resposta.data)
-    })
-  }, [])
+  const [categoria, setCategoria] = useState("todas")
 
   const fotosPorId = {
     1: fotoBolsaCouro,
@@ -27,21 +29,19 @@ export default function Catalogo() {
     5: fotoBolsaViagem,
   }
 
-  const bolsasFiltradas = bolsas.filter((bolsa) =>
-    bolsa.nome.toLowerCase().includes(busca.toLowerCase())
-  )
+  const bolsasFiltradas = bolsas.filter((bolsa) => {
+    const nomeCombina = bolsa.nome
+      .toLowerCase()
+      .includes(busca.toLowerCase())
+
+    const categoriaCombina =
+      categoria === "todas" || bolsa.categoria === categoria
+
+    return nomeCombina && categoriaCombina
+  })
 
   function criarLinkWhatsApp(bolsa) {
-    let mensagem =
-      `Olá, Nara! Vi seu site e quero encomendar uma bolsa parecida com esta:\n\n` +
-      `Bolsa: ${bolsa.nome}\n` +
-      `Valor aproximado: R$ ${bolsa.preco}\n` +
-      `Descrição: ${bolsa.descricao}\n\n` +
-      `Você pode me passar mais informações?`
-
-    if (bolsa.foto !== "" && bolsa.foto !== undefined) {
-      mensagem = mensagem + `\n\nFoto do modelo: ${bolsa.foto}`
-    }
+    const mensagem = `Olá, Nara! Vi a ${bolsa.nome} no site, com valor aproximado de R$ ${bolsa.preco}. ${bolsa.descricao} Quero mais informações para encomendar.`
 
     return `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`
   }
@@ -49,43 +49,53 @@ export default function Catalogo() {
   return (
     <section className="pagina-catalogo">
       <div className="chamada-catalogo">
-        <p className="texto-colecao-catalogo">COLEÇÃO NARA LUZ</p>
-        <h1>Catálogo de bolsas</h1>
+        <p className="texto-colecao-catalogo">CATÁLOGO NARA LUZ</p>
+        <h1>Escolha sua bolsa</h1>
         <p className="texto-apoio-catalogo">
-          Estes modelos são demonstrativos. Clique na bolsa que você
-          gostou para encomendar pelo WhatsApp.
+          Os modelos são demonstrativos e os valores são aproximados.
+          Clique em uma bolsa para encomendar pelo WhatsApp.
         </p>
       </div>
 
-      <div className="busca-catalogo">
-        <label htmlFor="busca-bolsa">Buscar bolsa</label>
-        <input
-          id="busca-bolsa"
-          type="text"
-          value={busca}
-          onChange={(e) => setBusca(e.target.value)}
-          placeholder="Digite o nome da bolsa"
-        />
+      <input
+        className="busca-catalogo"
+        type="search"
+        placeholder="Buscar bolsa pelo nome"
+        value={busca}
+        onChange={(evento) => setBusca(evento.target.value)}
+      />
+
+      <div className="filtros-catalogo">
+        {categorias.map((item) => (
+          <button
+            className={
+              categoria === item.valor
+                ? "filtro-catalogo filtro-ativo"
+                : "filtro-catalogo"
+            }
+            key={item.valor}
+            type="button"
+            onClick={() => setCategoria(item.valor)}
+          >
+            {item.texto}
+          </button>
+        ))}
       </div>
 
       {bolsasFiltradas.length === 0 ? (
-        <p className="mensagem-catalogo">
-          Nenhuma bolsa encontrada.
-        </p>
+        <p className="mensagem-catalogo">Nenhuma bolsa encontrada.</p>
       ) : (
         <div className="grade-catalogo">
           {bolsasFiltradas.map((bolsa) => (
             <a
               className="cartao-catalogo"
               href={criarLinkWhatsApp(bolsa)}
+              key={bolsa.id}
               target="_blank"
               rel="noreferrer"
-              key={bolsa.id}
             >
               <div className="foto-catalogo">
-                {bolsa.foto !== "" && bolsa.foto !== undefined ? (
-                  <img src={bolsa.foto} alt={bolsa.nome} />
-                ) : fotosPorId[bolsa.id] !== undefined ? (
+                {fotosPorId[bolsa.id] ? (
                   <img src={fotosPorId[bolsa.id]} alt={bolsa.nome} />
                 ) : (
                   <span>👜</span>

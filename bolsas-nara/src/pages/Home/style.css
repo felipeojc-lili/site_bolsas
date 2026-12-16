@@ -1,91 +1,76 @@
 .pagina-inicial {
-  width: 100%;
-  max-width: 1120px;
+  width: min(1120px, 100%);
   margin: 0 auto;
   padding: 48px 24px 64px;
-  box-sizing: border-box;
   color: #211a13;
   text-align: left;
-  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .chamada-principal {
   max-width: 680px;
-  margin-bottom: 56px;
 }
 
 .texto-colecao {
-  margin: 0 0 14px;
-  color: #a98245;
-  font-size: 14px;
+  margin: 0 0 12px;
+  color: #5a6b3f;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 0.14em;
 }
 
 .chamada-principal h1 {
-  margin: 0 0 18px;
+  margin: 0;
   color: #211a13;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(38px, 7vw, 56px);
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
   line-height: 1.05;
-  font-weight: 500;
+  text-align: left;
 }
 
 .texto-apoio {
-  max-width: 560px;
-  margin: 0 0 28px;
+  margin: 20px 0 28px;
   color: #6b5d4f;
-  font-size: 18px;
+  font-size: 1.05rem;
   line-height: 1.6;
 }
 
 .botao-catalogo {
   display: inline-block;
-  padding: 15px 28px;
+  padding: 14px 24px;
   border-radius: 999px;
-  background-color: #5a6b3f;
+  background: #5a6b3f;
   color: #ffffff;
   font-weight: 700;
-  text-align: center;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.botao-catalogo:hover {
-  background-color: #485633;
-  transform: translateY(-2px);
 }
 
 .cabecalho-destaques {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 24px;
+  gap: 16px;
+  margin: 56px 0 24px;
 }
 
 .cabecalho-destaques h2 {
   margin: 0;
   color: #211a13;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(30px, 5vw, 36px);
-  font-weight: 500;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  text-align: left;
 }
 
 .link-ver-todas {
-  flex-shrink: 0;
   color: #5a6b3f;
   font-weight: 700;
   text-decoration: none;
-}
-
-.link-ver-todas:hover {
-  text-decoration: underline;
+  white-space: nowrap;
 }
 
 .grade-bolsas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -93,142 +78,68 @@
   overflow: hidden;
   border: 1px solid #eadfc9;
   border-radius: 20px;
-  background-color: #ffffff;
+  background: #ffffff;
   box-shadow: 0 12px 30px rgba(33, 26, 19, 0.08);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cartao-bolsa:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(33, 26, 19, 0.13);
 }
 
 .foto-bolsa {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 280px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background-color: #f3e8d5;
-  font-size: 72px;
+  background: #f7f1e6;
+  font-size: 3rem;
 }
 
 .foto-bolsa img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .informacoes-bolsa {
-  padding: 22px;
+  padding: 20px;
 }
 
 .informacoes-bolsa h3 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: #211a13;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 1.2rem;
 }
 
 .informacoes-bolsa p {
-  min-height: 48px;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   color: #6b5d4f;
   line-height: 1.5;
 }
 
 .informacoes-bolsa strong {
   color: #5a6b3f;
-  font-size: 22px;
+  font-size: 1.15rem;
 }
 
 @media (max-width: 900px) {
-  .pagina-inicial {
-    padding: 40px 20px 56px;
-  }
-
-  .chamada-principal {
-    margin-bottom: 44px;
-  }
-
   .grade-bolsas {
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-    gap: 20px;
-  }
-
-  .foto-bolsa {
-    height: 250px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
   .pagina-inicial {
-    padding: 30px 16px 44px;
-  }
-
-  .chamada-principal {
-    margin-bottom: 38px;
-  }
-
-  .texto-colecao {
-    font-size: 12px;
-    letter-spacing: 2px;
-  }
-
-  .texto-apoio {
-    font-size: 16px;
-  }
-
-  .botao-catalogo {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .cabecalho-destaques {
-    margin-bottom: 18px;
+    padding: 32px 18px 48px;
   }
 
   .grade-bolsas {
     grid-template-columns: 1fr;
-    gap: 18px;
   }
 
-  .foto-bolsa {
-    height: auto;
-    aspect-ratio: 4 / 3;
+  .botao-catalogo {
+    display: block;
+    text-align: center;
   }
 
-  .informacoes-bolsa {
-    padding: 18px;
-  }
-
-  .informacoes-bolsa p {
-    min-height: auto;
-  }
-}
-
-@media (max-width: 380px) {
-  .pagina-inicial {
-    padding-right: 12px;
-    padding-left: 12px;
-  }
-
-  .chamada-principal h1 {
-    font-size: 34px;
-  }
-
-  .cabecalho-destaques h2 {
-    font-size: 28px;
-  }
-
-  .link-ver-todas {
-    font-size: 14px;
-  }
-
-  .informacoes-bolsa h3 {
-    font-size: 21px;
+  .cabecalho-destaques {
+    margin-top: 40px;
   }
 }
