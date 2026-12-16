@@ -46,7 +46,7 @@ export default function Infos() {
           Os valores exibidos são apenas ilustrativos. Muitos deles estão
           abaixo do preço padrão das bolsas, por isso o valor final da
           encomenda deve ser confirmado diretamente com a Nara pelo
-          WhatsApp. Esta página esta aqui somente para constextualizar
+          WhatsApp. Esta página esta aqui somente para contextualizar
         </p>
       </article>
 
