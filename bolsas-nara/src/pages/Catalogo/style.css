@@ -1,0 +1,173 @@
+.pagina-catalogo {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  box-sizing: border-box;
+  color: #211a13;
+}
+
+.chamada-catalogo {
+  max-width: 680px;
+  margin-bottom: 36px;
+}
+
+.texto-colecao-catalogo {
+  margin: 0 0 14px;
+  color: #a98245;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.chamada-catalogo h1 {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 52px;
+  line-height: 1.05;
+  font-weight: 500;
+}
+
+.texto-apoio-catalogo {
+  margin: 0;
+  color: #6b5d4f;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.busca-catalogo {
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+
+.busca-catalogo label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.busca-catalogo input {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid #d9c8a9;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #211a13;
+  font-size: 16px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.busca-catalogo input:focus {
+  border-color: #5a6b3f;
+  box-shadow: 0 0 0 3px rgba(90, 107, 63, 0.18);
+}
+
+.grade-catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.cartao-catalogo {
+  overflow: hidden;
+  border: 1px solid #eadfc9;
+  border-radius: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 12px 30px rgba(33, 26, 19, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cartao-catalogo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(33, 26, 19, 0.13);
+}
+
+.foto-catalogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 280px;
+  overflow: hidden;
+  background-color: #f3e8d5;
+  font-size: 72px;
+}
+
+.foto-catalogo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.informacoes-catalogo {
+  padding: 22px;
+}
+
+.informacoes-catalogo h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.informacoes-catalogo p {
+  min-height: 48px;
+  margin: 0 0 18px;
+  color: #6b5d4f;
+  line-height: 1.5;
+}
+
+.informacoes-catalogo strong {
+  color: #5a6b3f;
+  font-size: 22px;
+}
+
+.mensagem-catalogo {
+  padding: 32px;
+  border: 1px solid #eadfc9;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #6b5d4f;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .pagina-catalogo {
+    padding: 32px 18px 48px;
+  }
+
+  .chamada-catalogo h1 {
+    font-size: 40px;
+  }
+
+  .texto-apoio-catalogo {
+    font-size: 16px;
+  }
+
+  .foto-catalogo {
+    height: 240px;
+  }
+}
+
+.cartao-catalogo {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao-whatsapp {
+  display: block;
+  margin-top: 18px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  background-color: #5a6b3f;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cartao-catalogo:hover .botao-whatsapp {
+  background-color: #485633;
+}

@@ -48,10 +48,6 @@ export default function Header(){
                 <span>Catálogo</span>
                 </NavLink>
 
-                <NavLink to={'/cadastro'} onClick={fecharMenu} className={'item-cadastrar'}>
-                <FontAwesomeIcon  icon={faPlus}/>
-                <span>Cadastrar</span>
-                </NavLink>
 
                 <NavLink to={'/sobre'} onClick={fecharMenu} className={'item-sobre'}>
                 <FontAwesomeIcon icon={faCircleInfo} />
