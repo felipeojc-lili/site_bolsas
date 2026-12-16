@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import fotoSobre from "../../assets/hero.png"
+import fotoSobre from "../../assets/bolsa-grife.jpeg"
 import "./style.css"
 
 export default function Sobre() {
