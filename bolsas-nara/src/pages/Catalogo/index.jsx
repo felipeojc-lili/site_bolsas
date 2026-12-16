@@ -7,7 +7,7 @@ import fotoBolsaGrife from "../../assets/bolsa-grife.jpeg"
 import fotoBolsaViagem from "../../assets/bolsa-viagem.jpeg"
 import "./style.css"
 
-const numeroWhatsApp = "5571999999999"
+const numeroWhatsApp = "71988656589"
 
 const categorias = [
   { valor: "todas", texto: "Todas" },
