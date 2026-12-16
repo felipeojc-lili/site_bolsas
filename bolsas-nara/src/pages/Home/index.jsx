@@ -13,7 +13,7 @@ export default function Home() {
   const fotosPorId = {
     1: fotoBolsaCouro,
     2: fotoBolsaPano,
-    3: fotoBolsaBebe,
+    3: fotoBolsaBebe, 
     4: fotoBolsaGrife,
     5: fotoBolsaViagem,
   }
@@ -39,6 +39,7 @@ export default function Home() {
         </Link>
       </div>
 
+      {/* Utilizo o article aqui pois este tema de card de bolsas é algo que faz sentido sozinho, por isso a utilizaçã */}
       <div className="grade-bolsas">
         {bolsas.slice(0, 3).map((bolsa) => (
           <article className="cartao-bolsa" key={bolsa.id}>

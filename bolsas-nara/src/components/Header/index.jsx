@@ -1,7 +1,7 @@
 import { useState } from "react"
 import "./style.css"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faBagShopping, faBars, faCircleInfo, faHouse, faPlus, faXmark } from "@fortawesome/free-solid-svg-icons"
+import { faBagShopping, faBars, faCircleInfo, faHeart, faHouse, faXmark } from "@fortawesome/free-solid-svg-icons"
 import { Link, NavLink } from "react-router-dom"
 
 export default function Header(){
@@ -52,6 +52,11 @@ export default function Header(){
                 <NavLink to={'/sobre'} onClick={fecharMenu} className={'item-sobre'}>
                 <FontAwesomeIcon icon={faCircleInfo} />
                 <span>Sobre</span>
+                </NavLink>
+
+                <NavLink to={'/infos'} onClick={fecharMenu} className={'item-info'}>
+                <FontAwesomeIcon icon={faHeart}/>
+                <span>Informação</span>
                 </NavLink>
             </nav>
         </aside>

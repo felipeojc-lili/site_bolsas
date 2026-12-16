@@ -3,7 +3,7 @@ import fotoSobre from "../../assets/bolsa-grife.jpeg"
 import "./style.css"
 
 export default function Sobre() {
-  const numeroWhatsApp = "5571999999999"
+  const numeroWhatsApp = "71988656589"
 
   const mensagemWhatsApp = encodeURIComponent(
     "Olá, Nara! Vi seu site e quero saber mais sobre as bolsas sob encomenda."

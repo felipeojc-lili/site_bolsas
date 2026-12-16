@@ -1,0 +1,95 @@
+.pagina-infos {
+  width: min(880px, 100%);
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  color: #211a13;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.cabecalho-infos {
+  margin-bottom: 32px;
+}
+
+.texto-colecao-infos {
+  margin: 0 0 12px;
+  color: #5a6b3f;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.cabecalho-infos h1 {
+  margin: 0;
+  color: #211a13;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  text-align: left;
+}
+
+.texto-apoio-infos {
+  margin: 18px 0 0;
+  color: #6b5d4f;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.cartao-infos {
+  margin-bottom: 20px;
+  padding: 28px;
+  border: 1px solid #eadfc9;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(33, 26, 19, 0.08);
+}
+
+.cartao-infos h2 {
+  margin: 0 0 14px;
+  color: #211a13;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  text-align: left;
+}
+
+.cartao-infos p {
+  margin: 0;
+  color: #6b5d4f;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.cartao-infos p + p {
+  margin-top: 16px;
+}
+
+.aviso-infos {
+  border-color: #c9a86a;
+  background: #fffaf0;
+}
+
+.botao-infos {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: #5a6b3f;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .pagina-infos {
+    padding: 32px 18px 48px;
+  }
+
+  .cartao-infos {
+    padding: 22px;
+  }
+
+  .botao-infos {
+    display: block;
+    text-align: center;
+  }
+}

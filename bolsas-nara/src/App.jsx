@@ -5,6 +5,7 @@ import Home from "./pages/Home"
 import Catalogo from "./pages/Catalogo"
 import Sobre from "./pages/Sobre"
 import "./App.css"
+import Infos from "./pages/Infos"
 
 function PaginaNaoEncontrada() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/catalogo" element={<Catalogo />} />
           <Route path="/sobre" element={<Sobre />} />
+          <Route path="/infos" element={<Infos />} />
           <Route path="*" element={<PaginaNaoEncontrada />} />
         </Routes>
       </main>
